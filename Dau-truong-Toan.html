@@ -225,6 +225,26 @@ label.chk input{width:18px;height:18px;margin-top:2px}
 .mini .r.me{background:rgba(255,210,63,.22);outline:2px solid var(--gold)}
 .mini .r .nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini .r b{min-width:62px;text-align:right}
+/* ---- màn chiếu tivi: chữ tự phóng to vừa khít màn hình (fitTV) ---- */
+.gstat{font-size:20px}.gstat:empty{display:none}
+.tv{padding:8px 14px 0;overflow-x:hidden}
+.tv .gtop{margin-bottom:6px}.tv .timer{width:74px;height:74px}.tv .timer .num{font-size:30px}.tv .gtop .pill{font-size:22px;padding:6px 18px}
+.tv .gmain{align-items:start}.tv .gmain.noside{grid-template-columns:minmax(0,1fr)}.tv .gmain.noside .side{display:none}.tv .side svg{display:none}
+.tv .gbox{display:flex;flex-direction:column;gap:12px}
+.tv .qcard{flex:1 1 auto;min-height:0;padding:.22em .5em;line-height:1.3;border-radius:18px;font-weight:600}
+.tv .qcard .qin{max-width:100%}
+.tv .opts{flex:1 1 auto;margin-top:0;gap:10px;grid-template-columns:repeat(var(--col,2),minmax(0,1fr))}
+.tv .opt,.tv .opts.one .opt{font-size:1em;min-height:0;padding:.14em .4em .14em .3em;gap:.35em;background:#fff;color:#1c1240;font-weight:600;border-left:.22em solid var(--c);border-radius:16px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.tv .opt .lt,.tv .opts.one .opt .lt{width:1.35em;height:1.35em;font-size:.86em;border-radius:.3em;background:var(--c);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.tv .opt .tx{line-height:1.25}
+.tv .opt .cnt{color:#fff;font-size:20px;background:rgba(28,18,64,.85)}.tv .opt .ds{font-size:.62em;padding:.2em .5em}
+.tv .opt.right{transform:none;background:#d5f8e4;outline:6px solid #22d07a;box-shadow:0 0 34px rgba(34,208,122,.9)}
+.tv .opt.right::after{position:static;color:#0c8f4f;text-shadow:none;font-size:1.1em;font-weight:900}
+.tv .opt.wrong{opacity:.5}.tv .opt .bar{background:var(--c)}
+.tv .sabox{font-size:1em;padding:.3em}.tv .sabox.done{font-size:1.15em}.tv .sabox small{font-size:.6em}
+.tv .ctrl{bottom:0;padding:6px 10px}
+.tv .sol{width:100vw;padding:16px 34px 96px;font-weight:500;font-size:var(--fl,34px);line-height:1.5}.tv .sol h3{font-size:28px}
+.tv .sol .katex .base{margin:.14em 0}
 .opts.one{grid-template-columns:1fr;gap:9px}
 .opts.one .opt{min-height:clamp(54px,8.5vh,92px);padding:7px 14px 7px 8px}.opts.one .opt .lt{width:42px;height:42px;font-size:22px}
 .opts.one .opt.show .cnt{position:static;flex:none}.opt .ds{flex:none;font-weight:900;font-size:18px;border-radius:10px;padding:5px 12px;color:#fff}
@@ -307,7 +327,7 @@ body.hs .pad,body.hs .chip,body.hs .stcard{animation:none!important}
 <!-- ================= MÀN THẦY CÔ ================= -->
 <section class="screen" id="s-setup">
   <div class="head">
-    <div class="brand"><svg><use href="#logo"/></svg><div><h1 class="logo">ĐẤU TRƯỜNG TOÁN</h1><p class="sub">Game thi đua theo đội · đề LaTeX · dành cho học sinh THPT <span style="opacity:.5;font-size:12px">· bản 29.12.b</span></p></div></div>
+    <div class="brand"><svg><use href="#logo"/></svg><div><h1 class="logo">ĐẤU TRƯỜNG TOÁN</h1><p class="sub">Game thi đua theo đội · đề LaTeX · dành cho học sinh THPT <span style="opacity:.5;font-size:12px">· bản 29.12.c</span></p></div></div>
     <div class="row"><button class="btn sec sm" id="b-mute" title="Bật/tắt toàn bộ âm thanh">🔊 Âm thanh</button><button class="btn sec sm" id="b-help">❓ Hướng dẫn</button></div>
   </div>
   <div class="setup">
@@ -394,11 +414,12 @@ body.hs .pad,body.hs .chip,body.hs .stcard{animation:none!important}
   <div class="gtop">
     <div class="pill" id="gq">Câu 1/10</div>
     <div class="brand" style="gap:8px"><svg style="width:40px;height:40px"><use href="#logo"/></svg><b class="logo" style="font-size:24px">ĐẤU TRƯỜNG TOÁN</b></div>
+    <div class="pill gstat" id="gstat"></div>
     <div class="row"><div class="timer" id="timer"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="tfg" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="num" id="tnum">30</div></div></div>
   </div>
   <div id="gview">
-    <div class="gmain">
-      <div>
+    <div class="gmain" id="gmain">
+      <div class="gbox" id="gbox">
         <div class="qcard" id="qcard"></div>
         <div class="opts" id="opts"></div>
       </div>
@@ -419,6 +440,8 @@ body.hs .pad,body.hs .chip,body.hs .stcard{animation:none!important}
     <button class="btn sec sm" id="c-sol" title="Phím S">📖 Lời giải</button>
     <button class="btn sec sm" id="c-mute" title="Phím M">🔊</button>
     <button class="btn sec sm" id="c-music" title="Nhạc nền">🎵</button>
+    <button class="btn sec sm" id="c-zm" title="Chữ nhỏ lại">A−</button><button class="btn sec sm" id="c-zp" title="Chữ to lên">A+</button>
+    <button class="btn sec sm" id="c-fs" title="Toàn màn hình (phím F)">⛶</button>
     <span class="sep"></span>
     <button class="btn big pulse" id="c-main" title="Phím cách">⏭ Hết giờ</button>
   </div>
@@ -442,7 +465,7 @@ body.hs .pad,body.hs .chip,body.hs .stcard{animation:none!important}
   <div class="brand"><svg><use href="#logo"/></svg><h1 class="logo">ĐẤU TRƯỜNG TOÁN</h1></div>
   <div class="stcard"><svg viewBox="0 0 120 130" style="width:110px"><use href="#mascot"/></svg>
     <h2 id="conn-t">Đang kết nối vào phòng<span class="dots"></span></h2>
-    <div class="mut" id="conn-s">Mã phòng: <b id="conn-room"></b></div><div class="mut" style="font-size:11px;opacity:.55;margin-top:6px">bản 29.12.b</div>
+    <div class="mut" id="conn-s">Mã phòng: <b id="conn-room"></b></div><div class="mut" style="font-size:11px;opacity:.55;margin-top:6px">bản 29.12.c</div>
     <div id="conn-form" hidden style="margin-top:10px"><input class="big-in" id="roomIn" placeholder="Nhập mã phòng" maxlength="8" style="text-transform:lowercase"><button class="btn" id="b-conn" style="margin-top:10px;width:100%">Vào phòng</button></div>
     <button class="btn sec" id="b-retry" hidden style="margin-top:10px">🔄 Thử lại</button>
   </div>
@@ -1207,7 +1230,7 @@ const POOL = [
   { ic: '🐬', c: '#29b6f6', n: 'Cá Heo' }, { ic: '🦅', c: '#d4a017', n: 'Đại Bàng' }, { ic: '🐧', c: '#4fc3f7', n: 'Cánh Cụt' }, { ic: '🐝', c: '#ffd400', n: 'Ong' }
 ];
 const OFFLINE = typeof Net === 'undefined';
-const DEF = { tDefault: 30, base: 600, speed: 400, streak: 50, teamMode: 'avg', suspense: 3, autoLock: true, showPhone: true, link: '', mode: 'online', nTeams: 4 };
+const DEF = { tDefault: 30, base: 600, speed: 400, streak: 50, teamMode: 'avg', suspense: 3, autoLock: true, showPhone: true, link: '', mode: 'online', nTeams: 4, zoom: 1 };
 let S = Object.assign({}, DEF), Q = [], G = null, NETH = null, CAPTURE = false;
 /* Loại câu: mặc định A/B/C/D · 'tf' Đúng/Sai (ans = mặt nạ bit của các ý đúng) · 'sa' trả lời ngắn (key = đáp số, ans = 0) */
 const ab = k => 'abcd'[k] + ')';
@@ -1623,6 +1646,48 @@ function renderQuestion() {
     d.innerHTML = '<div class="lt">' + (isTF(q) ? ab(i) : LETTERS[i]) + '</div><div class="tx">' + LX.render(o) + '</div><span class="cnt"></span><div class="bar"></div>'; ob.appendChild(d);
   });
 }
+/* Phóng chữ đề và đáp án to nhất có thể mà vẫn vừa một màn hình, để cuối lớp đọc được.
+   Thử các cách xếp cột rồi dò cỡ chữ; nút A− / A+ nhân thêm hệ số S.zoom. */
+function fitTV() {
+  const scr = $('#s-game'); if (!G || !scr.classList.contains('on')) return;
+  const on = innerWidth >= 700 && innerHeight >= 480; scr.classList.toggle('tv', on);
+  if (!on || $('#gview').hidden || G.qi < 0) return;
+  const q = Q[G.qi], box = $('#gbox'), qc = $('#qcard'), ob = $('#opts');
+  $('#gmain').classList.toggle('noside', !(G.mode === 'local' && G.phase === 'lock'));
+  const H = innerHeight - $('#ctrl').offsetHeight - (box.getBoundingClientRect().top + scrollY) - 12;
+  box.style.minHeight = '';
+  const set = (a, b, c) => { qc.style.setProperty('--fs', a + 'px'); ob.style.fontSize = b + 'px'; ob.style.setProperty('--fo', b + 'px'); ob.style.setProperty('--col', c); };
+  const fits = (a, b, c) => {
+    set(a, b, c); if (box.offsetHeight > H || qc.scrollWidth > qc.clientWidth + 1) return false;
+    return Array.from(ob.querySelectorAll('.tx')).every(t => t.scrollWidth <= t.clientWidth + 1);
+  };
+  const best = (lo, hi, f) => { while (hi - lo > .5) { const m = (lo + hi) / 2; if (f(m)) lo = m; else hi = m; } return lo; };
+  const cap = Math.min(innerHeight * .13, 150); let s = 0, col = 1;
+  (isSA(q) ? [1] : isTF(q) ? [1, 2] : [2, 4, 1]).forEach(c => { const v = best(14, cap, m => fits(m, m, c)); if (v > s * 1.12) { s = v; col = c; } });
+  const b = best(s, Math.min(cap, s * 1.3), m => fits(s, m, col)), a = best(s, Math.min(cap, s * 1.3), m => fits(m, b, col)), z = S.zoom || 1;
+  set(a * z, b * z, col); box.style.minHeight = H + 'px';
+}
+function fitSol() {
+  const e = $('#sol'); if (!$('#s-game').classList.contains('tv')) return; let v = Math.min(60, innerHeight * .062);
+  const over = () => { e.style.setProperty('--fl', v + 'px'); return e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1; };
+  const min = Math.max(24, innerHeight * .034); while (over() && v > min) v -= 1; e.style.setProperty('--fl', v * (S.zoom || 1) + 'px'); e.scrollTop = 0;
+}
+function setZoom(d) {
+  S.zoom = d ? clamp(Math.round(((S.zoom || 1) + d) * 10) / 10, .6, 1.5) : 1; save(); fitTV(); if ($('#sol').classList.contains('on')) fitSol();
+  toast(S.zoom === 1 ? 'Cỡ chữ: tự động vừa màn hình' : 'Cỡ chữ: ' + Math.round(S.zoom * 100) + '%' + (S.zoom > 1 ? ' · có thể phải cuộn' : ''), 1500);
+}
+function fullScreen() {
+  const d = document, e = d.documentElement; try { const p = d.fullscreenElement ? d.exitFullscreen() : e.requestFullscreen(); if (p) p.catch(() => toast('Trình duyệt không cho phóng toàn màn hình, thử phím F11')); } catch (x) { toast('Thử phím F11 để phóng toàn màn hình'); }
+}
+let fitT = null; const refit = () => { clearTimeout(fitT); fitT = setTimeout(() => { fitTV(); if ($('#sol').classList.contains('on')) fitSol(); }, 80); };
+window.addEventListener('resize', refit); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+/* số bạn đã trả lời / làm đúng, đặt trên thanh đầu để nhường chỗ cho đề */
+function updStat() {
+  const e = $('#gstat'), q = Q[G.qi]; let t = '';
+  if (G.mode === 'online' && (G.phase === 'q' || G.phase === 'lock')) { const on = Array.from(G.players.values()).filter(p => p.online); t = '✋ ' + on.filter(p => p.ans).length + '/' + on.length + ' đã trả lời'; }
+  else if (G.phase === 'reveal') t = '✔ ' + (G.nOk === undefined ? G.counts[q.ans] : G.nOk) + '/' + G.nAns + (isTF(q) ? ' đúng cả 4 ý' : ' làm đúng');
+  e.textContent = t;
+}
 function renderReveal() {
   const q = Q[G.qi], tot = Math.max(1, G.nAns), mx = Math.max(1, Math.max.apply(null, G.counts));
   if (isSA(q)) { const e = $('#opts .sabox'); if (e) { e.classList.add('done'); e.innerHTML = 'Đáp số: ' + LX.esc(q.key) + '<small>' + G.counts[0] + ' đúng · ' + G.counts[1] + ' sai</small>'; } }
@@ -1638,7 +1703,7 @@ function renderReveal() {
   $('#c-sol').disabled = false;
 }
 function renderSide() {
-  const c = $('#sidecard'); if (!c || !G || G.qi < 0) return; const q = Q[G.qi];
+  const c = $('#sidecard'); if (!c || !G || G.qi < 0) return; const q = Q[G.qi]; updStat();
   if (G.phase === 'q' || G.phase === 'lock') {
     if (G.mode === 'online') {
       const on = Array.from(G.players.values()).filter(p => p.online), done = on.filter(p => p.ans).length;
@@ -1673,11 +1738,12 @@ function updCtrl() {
   else if (p === 'reveal') m.textContent = '🏆 Bảng xếp hạng';
   else if (p === 'rank') m.textContent = G.rankMasked ? '🎭 Công bố top 3' : (last ? '🏁 Vinh danh' : '➡ Câu tiếp theo');
   $('#c-mute').textContent = Snd.muted ? '🔇' : '🔊'; $('#c-music').style.opacity = Snd.musicOn ? 1 : .45;
+  fitTV();
 }
 function openSol() {
   if (!(G.phase === 'reveal' || G.phase === 'rank')) return; const q = Q[G.qi];
   $('#soltx').innerHTML = q.sol ? LX.render(q.sol) : '<span style="color:#7a5a20">Câu này chưa có lời giải trong đề. Sếp có thể thêm ở bước chuẩn bị (nút ✏️ Sửa).</span>';
-  $('#sol').classList.add('on'); $('#c-sol').classList.remove('pulse'); Snd.play('pop');
+  fitSol(); $('#sol').classList.add('on'); $('#c-sol').classList.remove('pulse'); Snd.play('pop');
 }
 function closeSol() { $('#sol').classList.remove('on'); }
 
@@ -2056,7 +2122,7 @@ function showHelp() {
     '<p><b>1. Nạp đề.</b> Kéo file <code>.tex</code> vào ô nạp, hoặc dán nội dung LaTeX. Game nhận dạng đề soạn bằng gói <code>ex_test</code> (<code>\\begin{ex} … \\choice{}{}{}{} … \\True … \\loigiai{}</code>) và đề dạng "Câu 1. … A. … B. … C. … D. …" (đáp án gạch chân, dấu *, bảng đáp án cuối đề, hoặc "Chọn B" trong lời giải). Câu <b>Đúng/Sai</b> dùng <code>\\choiceTF</code>, câu <b>trả lời ngắn</b> dùng <code>\\shortans{đáp số}</code>; đặt giờ riêng cho câu bằng <code>\\thoigian{90}</code>. Câu nào chưa có đáp án, sếp bấm vào phương án đúng.</p>' +
     '<p><b>2. Chế độ nối mạng.</b> Sếp cần <b>đăng file game này lên một nơi có link</b> (ví dụ GitHub Pages hoặc Netlify, đăng một lần dùng mãi), mở game từ link đó rồi bấm <b>Mở phòng</b>. Màn hình hiện mã QR, học sinh quét bằng điện thoại, chọn đội và chơi. Nếu mở file trực tiếp từ máy, dán link nơi đăng vào ô "Link" ở sảnh chờ.</p>' +
     '<p><b>3. Chế độ tại chỗ.</b> Không cần mạng. Sếp chiếu câu hỏi, các đội giơ thẻ A/B/C/D, sếp bấm đáp án từng đội ở khung bên phải khi hết giờ.</p>' +
-    '<p><b>Phím tắt:</b> <b>Cách</b> = bước tiếp theo · <b>P</b> tạm dừng · <b>S</b> lời giải · <b>M</b> tắt/bật tiếng · <b>+</b>/<b>−</b> thêm/bớt 10 giây.</p>' +
+    '<p><b>Phím tắt:</b> <b>Cách</b> = bước tiếp theo · <b>P</b> tạm dừng · <b>S</b> lời giải · <b>M</b> tắt/bật tiếng · <b>F</b> toàn màn hình · nút <b>A−/A+</b> chỉnh cỡ chữ · <b>+</b>/<b>−</b> thêm/bớt 10 giây.</p>' +
     '<p><b>Điểm:</b> đúng được điểm gốc cộng thưởng nhanh và thưởng chuỗi đúng. Câu Đúng/Sai: đúng 1, 2, 3, 4 ý được 10%, 25%, 50%, 100% điểm. Điểm đội mặc định là trung bình các thành viên nên đội đông không có lợi thế.</p>' +
     '<p class="mut">Game không lưu họ tên học sinh, chỉ lưu tên đội. Tin nhắn chơi đi qua một máy môi giới công cộng miễn phí (HiveMQ, dự phòng EMQX/Mosquitto), chưa mã hoá. Đừng dùng để thi chính thức với đề cần giữ kín.</p></div>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn" id="hX">Đã hiểu</button></div>';
@@ -2094,6 +2160,7 @@ function hostInit() {
   $('#b-start').onclick = startGame; $('#b-back').onclick = backToSetup;
   $('#link').addEventListener('input', e => { S.link = e.target.value.trim(); save(); renderLobbyNet(); });
   $('#b-copy').onclick = () => { const l = G && joinLink(); if (l) clipboardLink(l); else toast('Chưa có link'); };
+  $('#c-zm').onclick = () => setZoom(-.1); $('#c-zp').onclick = () => setZoom(.1); $('#c-fs').onclick = fullScreen;
   $('#c-main').onclick = nextStep; $('#c-pause').onclick = togglePause;
   $('#c-m10').onclick = () => adjustTime(-10); $('#c-p10').onclick = () => adjustTime(10); $('#c-p30').onclick = () => adjustTime(30);
   $('#c-sol').onclick = () => { if ($('#sol').classList.contains('on')) closeSol(); else openSol(); }; $('#c-solx').onclick = closeSol;
@@ -2109,7 +2176,7 @@ function hostInit() {
     if (PV >= 0 && $('#modal').classList.contains('on')) { if (e.key === 'ArrowRight') openPreview(PV + 1); else if (e.key === 'ArrowLeft') openPreview(PV - 1); else if (e.key === 'Escape') closePreview(); return; }
     if (!G || !$('#s-game').classList.contains('on') || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) return;
     if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); nextStep(); }
-    else if (e.code === 'KeyP') togglePause(); else if (e.code === 'KeyS') $('#c-sol').click(); else if (e.code === 'KeyM') toggleMute();
+    else if (e.code === 'KeyF') fullScreen(); else if (e.code === 'KeyP') togglePause(); else if (e.code === 'KeyS') $('#c-sol').click(); else if (e.code === 'KeyM') toggleMute();
     else if (e.key === '+' || e.key === '=') adjustTime(10); else if (e.key === '-') adjustTime(-10); else if (e.key === 'Escape') closeSol();
   });
   window.addEventListener('beforeunload', e => { if (G && G.phase !== 'lobby' && G.phase !== 'end') { e.preventDefault(); e.returnValue = ''; } });
